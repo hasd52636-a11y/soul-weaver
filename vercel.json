@@ -1,0 +1,70 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/index.ts",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "api/v1/templates.ts",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "dist/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/health",
+      "dest": "/api/index.ts?path=health"
+    },
+    {
+      "src": "/api/chat",
+      "dest": "/api/index.ts?path=chat"
+    },
+    {
+      "src": "/api/compile",
+      "dest": "/api/index.ts?path=v1/compile"
+    },
+    {
+      "src": "/api/v1/compile",
+      "dest": "/api/index.ts?path=v1/compile"
+    },
+    {
+      "src": "/api/v1/info",
+      "dest": "/api/index.ts?path=v1/info"
+    },
+    {
+      "src": "/api/generate-image",
+      "dest": "/api/index.ts?path=generate-image"
+    },
+    {
+      "src": "/api/v1/templates",
+      "dest": "/api/v1/templates.ts?path=v1/templates"
+    },
+    {
+      "src": "/api/v1/match",
+      "dest": "/api/v1/templates.ts?path=v1/match"
+    },
+    {
+      "src": "/api/v1/generate",
+      "dest": "/api/v1/templates.ts?path=v1/generate"
+    },
+    {
+      "src": "/api/v1/template",
+      "dest": "/api/v1/templates.ts?path=v1/template"
+    },
+    {
+      "src": "/assets/(.*)",
+      "dest": "/dist/assets/$1"
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/dist/$1"
+    }
+  ]
+}
